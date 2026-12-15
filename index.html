@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#FAF7F2">
     <title>William &amp; Catherine · Capítulo I · Revista y Pase de Abordaje</title>
 
     <!-- Google Fonts: Cormorant Garamond, Lexend y Space Mono -->
@@ -103,6 +105,14 @@
         @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
         .cst-star { animation: twinkle 2.4s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) { .cst-star { animation: none; } }
+        /* iPhone / táctiles: sin capa fija de textura ni desenfoques (Safari los dibuja oscuros al hacer scroll) */
+        :root { color-scheme: light only; }
+        @media (hover: none), (pointer: coarse) {
+            .paper-grain { display: none !important; }
+            .site-header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background-color: #FAF7F2 !important; }
+            .lightbox-bg { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+            .editorial-photo-card img { filter: none !important; }
+        }
         .reveal-d1 { transition-delay: 0.1s; }
         .reveal-d2 { transition-delay: 0.2s; }
 
